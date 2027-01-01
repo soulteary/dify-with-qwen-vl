@@ -2,13 +2,8 @@ import asyncio
 import aiohttp
 import os
 import re
-import ssl
-ssl_context = ssl.create_default_context()
-ssl_context.check_hostname = False
-ssl_context.verify_mode = ssl.CERT_NONE
 
-output_folder="data"
-api_key="app-KBux9ydPPVouHGLssndoinqg" # dify api key
+output_folder = "data"
 
 async def request_image(session, api_key, frame_number):
     url = 'https://dify.lab.io/v1/chat-messages'
@@ -33,7 +28,7 @@ async def request_image(session, api_key, frame_number):
         ]
     }
     
-    async with session.post(url, headers=headers, json=payload, ssl=ssl_context) as response:
+    async with session.post(url, headers=headers, json=payload) as response:
         if response.status == 200:
             response_data = await response.json()
             content = response_data.get('answer', '')
@@ -60,6 +55,8 @@ def extract_numbers(folder_path):
 
 
 async def main():
+    api_key = os.environ["DIFY_API_KEY"]
+    os.makedirs(output_folder, exist_ok=True)
     frame_numbers = extract_numbers('extracted_frames')
     print(frame_numbers)
 

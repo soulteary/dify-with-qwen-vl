@@ -47,15 +47,16 @@ def extract_frames(video_path, frame_numbers, output_folder):
     # 释放视频对象
     video.release()
 
-# 使用示例
-video_path = 'video.mp4'  # 替换为实际的视频文件路径
-keyframes_folder = 'keyframes_output'  # 替换为之前保存关键帧的文件夹路径
-output_folder = 'extracted_frames'  # 指定输出文件夹
+if __name__ == "__main__":
+    # 使用示例
+    video_path = 'video.mp4'  # 替换为实际的视频文件路径
+    keyframes_folder = 'keyframes_output'  # 替换为之前保存关键帧的文件夹路径
+    output_folder = 'extracted_frames'  # 指定输出文件夹
 
-# 获取需要提取的帧号
-frame_numbers = extract_numbers(keyframes_folder)
+    # 获取需要提取的帧号
+    frame_numbers = extract_numbers(keyframes_folder)
 
-# 提取指定帧
-extract_frames(video_path, frame_numbers, output_folder)
+    # 提取指定帧
+    extract_frames(video_path, frame_numbers, output_folder)
 
-print("帧提取完成！")
+    print("帧提取完成！")

@@ -11,3 +11,14 @@
 ## Credits
 
 - https://github.com/langgenius/dify
+
+## 本地验证
+
+使用 Python 3.13 在独立虚拟环境运行以下命令。
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v
+```
+
+测试使用合成帧，不连接 Dify。实际运行 `index4.py` 时，请先在环境中设置 `DIFY_API_KEY`，并为示例服务配置可验证的 HTTPS 证书。

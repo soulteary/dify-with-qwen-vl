@@ -1,0 +1,4 @@
+aiohttp==3.14.5
+numpy==2.6.0
+opencv-python-headless==5.1.0.95
+scikit-learn==1.10.0
